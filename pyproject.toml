@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cre-portfolio-monitor-agent"
+version = "0.1.0"
+description = "CRE loan-book monitoring agent: covenant tests (DSCR, LTV, debt yield), stress and refinance-gap tests, maturity wall; watchlist memos drafted by an AI agent, checked in code, approved by a credit officer."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Manoj" }]
+keywords = [
+  "commercial-real-estate", "cre", "loan-monitoring", "covenants", "dscr", "ltv", "debt-yield", "watchlist",
+  "credit-risk", "ai-agent", "claude", "human-in-the-loop", "fintech",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["pydantic>=2.6", "typer>=0.12", "rich>=13.7"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.16"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5"]
+
+[project.scripts]
+cremon = "cremon.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/manoj652/cre-portfolio-monitor-agent"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cremon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008", "SIM108"]
